@@ -185,7 +185,7 @@ python test_model.py
 - Loads your fine-tuned model
 - Runs quick test examples
 - Opens interactive prompt for custom testing
-- Can compare outputs with base model
+- Comparea outputs with base model
 
 **Example output:**
 
@@ -284,7 +284,7 @@ The tool removes:
 - Image-only messages
 
 ### Prompt Enhancement
-
+For sent emails that don't have a `Reply to` example, use AI to infer a prompt based on the sent email's content.
 ```
 Before: "Write an email in your tone."
 After:  "Write a brief email asking about project timeline."
@@ -311,20 +311,20 @@ Output is in OpenAI's JSONL format:
 
 ## FAQ
 
-**Q: How many emails do I need?**
-A: Minimum 10, but 50-100+ recommended for better results.
+**How many emails do I need?**
+Minimum 10, but 50-100+ strongly recommended for better results.
 
-**Q: What if I have multiple email accounts?**
-A: Export and process each .mbox separately, or combine them manually.
+**What if I have multiple email accounts?**
+Export and process each .mbox separately, or combine them manually.
 
-**Q: How do I delete my fine-tuned model?**
-A: Go to [OpenAI Fine-tuning Dashboard](https://platform.openai.com/finetune) and delete it there.
+**How do I delete my fine-tuned model?**
+Go to [OpenAI Fine-tuning Dashboard](https://platform.openai.com/finetune) and delete it there.
 
-**Q: Does this work with other email providers?**
-A: This hasn't been tested but in theory yes, as long as you can export to .mbox format.
+**Does this work with other email providers?**
+This hasn't been tested but in theory yes, as long as you can export to .mbox format.
 
-**Q: Can I use a different base model?**
-A: Yes, edit `FINETUNING_BASE_MODEL` in `lib/config.py`. Check OpenAI's docs for available models.
+**Can I use a different base model?**
+Yes, edit `FINETUNING_BASE_MODEL` in `lib/config.py`. Check OpenAI's docs for available models.
 
 ## Troubleshooting
 
