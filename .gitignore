@@ -33,4 +33,4 @@ Thumbs.db
 *.log
 
 # misc
-.claude/settings.local.json
+.claude

@@ -17,6 +17,7 @@ from dotenv import load_dotenv
 from lib.config import (
     TRAINING_FILE,
     VALIDATION_FILE,
+    USE_VALIDATION_FILE,
     MODEL_INFO_FILE,
     FINETUNING_BASE_MODEL,
     FINE_TUNING_SUFFIX,
@@ -66,7 +67,7 @@ def create_fine_tuning_job(client: OpenAI, training_file_id: str, validation_fil
         "suffix": FINE_TUNING_SUFFIX,
     }
 
-    if validation_file_id:
+    if USE_VALIDATION_FILE and validation_file_id:
         params["validation_file"] = validation_file_id
 
     # Add hyperparameters if specified
@@ -189,7 +190,7 @@ def main():
         training_file_id = upload_file(client, TRAINING_FILE, "fine-tune")
 
         validation_file_id = None
-        if Path(VALIDATION_FILE).exists():
+        if USE_VALIDATION_FILE and Path(VALIDATION_FILE).exists():
             validation_file_id = upload_file(client, VALIDATION_FILE, "fine-tune")
 
     except Exception as e:

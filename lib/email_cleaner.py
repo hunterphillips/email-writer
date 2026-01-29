@@ -5,7 +5,8 @@ Email cleaning and extraction logic for Gmail .mbox files
 import mailbox
 import re
 from bs4 import BeautifulSoup
-from lib.config import GENERIC_PROMPTS
+from lib.config import GENERIC_PROMPTS, SCRUB_PII
+from lib.pii_scrubber import scrub_pii
 
 
 def extract_clean_text(msg):
@@ -17,10 +18,12 @@ def extract_clean_text(msg):
     html_part = None
 
     if msg.is_multipart():
+        # Traverse all MIME parts, including nested ones
         for part in msg.walk():
             ctype = part.get_content_type()
             disp = part.get("Content-Disposition", "")
 
+            # Skip file attachments
             if "attachment" in disp:
                 continue
 
@@ -28,6 +31,7 @@ def extract_clean_text(msg):
             if payload is None:
                 continue
 
+            # Decode raw bytes using the part's declared charset
             try:
                 charset = part.get_content_charset() or "utf-8"
                 decoded = payload.decode(charset, errors="replace")
@@ -50,6 +54,7 @@ def extract_clean_text(msg):
             charset = msg.get_content_charset() or "utf-8"
             text_part = payload.decode(charset, errors="replace")
 
+    # Prefer plain text; fall back to parsed HTML
     body = text_part or html_part or ""
 
     # Final cleanup: remove any remaining HTML tags
@@ -322,6 +327,9 @@ def process_mbox(mbox_path, user_email):
         body = strip_signature(body)
         body = strip_email_metadata(body)
 
+        if SCRUB_PII:
+            body = scrub_pii(body, user_email)
+
         if not is_meaningful(body, subject):
             continue
 
@@ -343,10 +351,11 @@ def process_mbox(mbox_path, user_email):
 
     for msg in unique_outbound:
         if msg["inreply"] and msg["inreply"] in inbound:
-            # Build reply example
+            # Build reply example with instruction prefix
+            reply_prompt = f"Reply to this email:\n\n{inbound[msg['inreply']]}"
             dataset.append({
                 "messages": [
-                    {"role": "user", "content": inbound[msg["inreply"]]},
+                    {"role": "user", "content": reply_prompt},
                     {"role": "assistant", "content": msg["body"]}
                 ]
             })

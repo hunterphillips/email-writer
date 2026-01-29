@@ -11,6 +11,7 @@ import streamlit as st
 from lib.config import (
     TRAINING_FILE,
     VALIDATION_FILE,
+    USE_VALIDATION_FILE,
     MODEL_INFO_FILE,
     CURRENT_JOB_FILE,
     FINETUNING_BASE_MODEL,
@@ -140,7 +141,7 @@ def render():
                 with st.spinner("Uploading files to OpenAI..."):
                     training_file_id = upload_file_to_openai(client, TRAINING_FILE, "fine-tune")
                     validation_file_id = None
-                    if Path(VALIDATION_FILE).exists():
+                    if USE_VALIDATION_FILE and Path(VALIDATION_FILE).exists():
                         validation_file_id = upload_file_to_openai(client, VALIDATION_FILE, "fine-tune")
                     st.success("✓ Files uploaded")
 
