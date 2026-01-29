@@ -185,7 +185,7 @@ python test_model.py
 - Loads your fine-tuned model
 - Runs quick test examples
 - Opens interactive prompt for custom testing
-- Comparea outputs with base model
+- Compares outputs with base model
 
 **Example output:**
 
